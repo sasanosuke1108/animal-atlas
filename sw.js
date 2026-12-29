@@ -1,4 +1,4 @@
-const VERSION='doubutsu-v20261229.6';
+const VERSION='doubutsu-v20261229.7';
 const FILES=["world.js","entries.js","photos.js","dictionary.js","details-data.js","features.js","lost.png","fossil.png","abyss.png",'./','index.html','style.css','images.js','data.js','core.js','app.js','art/21.jpg','icon-192.png','icon-512.png','apple-touch-icon.png','manifest.webmanifest','LICENSE-fluent-emoji.txt'];
 const urls=new Set(FILES.map(f=>new URL(f,self.registration.scope).href));
 self.addEventListener('install',event=>{
