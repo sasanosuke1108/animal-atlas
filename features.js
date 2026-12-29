@@ -39,7 +39,6 @@ const shelfBar=()=>'<div class="shelfbar">'+[['zukan','どうぶつ図鑑',-1],[
 const voices={'cat':['Meow.ogg','Dan Crosby','3.0'],'dog':['Barking_of_a_dog.ogg','Amada44','3.0'],'passer-montanus':['Passer_montanus.ogg','Vladimir Yu. Arkhipov','3.0'],'cuculus-canorus':['Cuculus_canorus_song.ogg','Barracuda1983','3.0'],'strix-uralensis':['DM550027_ural_owl_Strix_uralensis,_call_at_nest_vuvuvuvuvuvu_Slovakia.ogg','SanoAK: Alexander Kürthy','4.0']};
 function soundOf(id,test=false){const [fn,who,lic]=voices[id];const url='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(fn);
  return `<audio controls preload="none" src="${mediaURLs[id]}"></audio>${test?'<small>再生できない場合はスキップできます。</small>':'<small>'+link(url,'音源 '+who)+' ／ '+link('https://creativecommons.org/licenses/by-sa/'+lic+'/','CC BY-SA '+lic)+'</small>'}`}
-const infoBooks={lion:[39,'妊娠は約4か月。生まれたときは約1.4kgで、毛に斑点がある。複数の母親が近い時期に出産することもある。'],panda:[40,'着床までの待ち時間を含めると妊娠は84〜184日。1〜2頭が生まれ、出生時は85〜142g。行動圏の平均は約5km²。'],tiger:[41,'妊娠は約103日で、通常は2〜3頭。出生時は約1kg。子育ての時期以外は基本的に単独で暮らす。'],giraffe:[42,'妊娠は約14か月で通常1頭。生まれたときから高さは約1.8m、体重は45〜100kg。1日に食べる量は約34kgに達することもある。'],elephant:[38,'ゾウ類の目安として妊娠は20〜22か月。通常1頭で出生時の体重は50〜120kg。1日に食べる草や枝葉などは約75〜150kg。']};
 const twin=[['ヒョウ','ジャガー','ヒョウは輪の中心に点がないことが多く、ジャガーでは大きめの輪の内側に黒い点が入ることが多い。体つきや分布も見よう。'],['チーター','ヒョウ','チーターは黒い小さな点と、目から口元へ伸びる黒い線。ヒョウにはバラのような輪の模様がある。'],['アジアゾウ','アフリカゾウ','耳の大きさと鼻先に注目。アジアゾウの鼻先の突起は1つ、アフリカゾウは上下に2つある。'],['ニホンアシカ','バイカルアザラシ','アシカには小さな耳たぶが見える。アザラシには外側に突き出た耳たぶがない。'],['クアッガ','サバンナシマウマ','クアッガは後半身でしまが薄れ、脚は白っぽい。体の後ろにもはっきりしたしまが続くか比べよう。'],['ケナガマンモス','アフリカゾウ','長い毛に加えて、耳の大きさ、牙の曲がり方に注目。'],['オオウミガラス','コウテイペンギン','北大西洋にいたオオウミガラスと南極で子育てするコウテイペンギン。くちばしの太さや顔の白い模様の位置を比べよう。'],['ハシブトガラス','ハシボソガラス','横から見ると、ハシブトガラスは額が盛り上がり、くちばしも太い。ハシボソガラスは額の傾斜がなだらか。']];
 const pairsHTML=a=>twin.filter(t=>!a||t.slice(0,2).includes(a.name)).map(([x,y,t])=>'<div class="twin">'+miniList([x,y].map(n=>full.find(b=>b.name===n)))+'<p>'+t+'</p></div>').join('');
 function taxLink(a){return row(act('lookup','分類・別名をオンラインで調べる',a.id))+'<div id="taxview"></div>'}
@@ -65,15 +64,31 @@ const mapper={
  '中南米':[[/キューバ/,22,-79],[/中央アメリカ|コスタリカ/,11,-85],[/ガラパゴス/,-1,-90],[/カリブ/,18,-73],[/ペルー|チリ/,-18,-71]]
 };return (mapper[r[0]]?.find(z=>z[0].test(t))||r).slice(1,3)})};
 const mapOf=a=>mapPic(a.lat!=null?[[a.lat,a.lon]]:pins(a))+'<p class="mini">'+esc(a.area)+' ／ 点は地域・発見地などの目安。現在の地形を使用。分布の境界を示すものではありません。地図 © Natural Earth（パブリックドメイン）</p>';
-function metricClips(a){
- const lines=solo[a.name].flatMap(r=>r[1].split(/[。！？]/)).filter(t=>!a.kmh&&/時速[0-9]/.test(t)||!a.life&&/寿命.{0,15}[0-9].{0,8}(年|歳)/.test(t));return lines.length?'<div class="hintx"><b>読みものにある数値の例</b><p>'+esc(lines.join('。'))+'。</p><small>元資料の記述。飛び方や飼育条件で変わるためランキング外です。</small></div>':''
-}
-const fields=[['名前の由来・別名',/名前|和名|別名|由来|呼ばれ/],['歯・骨・視力・聴力・嗅覚・体温',/歯|きば|牙|骨|視力|聴力|嗅覚|目は|耳は|ひげ|体温|におい/],['活動時間・睡眠・行動範囲',/日中|昼|夜|朝|眠|寝|行動範囲|なわばり|移動|行動圏/],['繁殖・妊娠・出産数・出生時の重さ・子育て',/妊娠|卵|生まれ|出産|育て|赤ちゃん|ヒナ|ひな|繁殖/],['好物・食事量・捕まえ方',/好物|狩り|食べ|獲物|捕まえ|えさ|エサ/],['天敵・防御・特殊能力',/天敵|かくれ|逃げ|守る|毒|襲われ|得意|能力/],['社会性・コミュニケーション',/合図|鳴き|会話|家族|群れ|伝え|なかまと/],['知能・学習・道具',/道具|学習|記憶|覚え|賢|知能|知恵/],['進化・近縁種',/進化|祖先|近縁|親せき|仲間|なかま/],['生息数・推移・減少の原因',/個体数|生息数|減っ|減少|増え|絶滅|開発|保護/],['人間との関係・歴史・文化',/昔|歴史|文化|物語|人間|人々|人びと|伝説|時代/],['研究・未解明のこと',/研究|調査|発見|わかってい|謎|なぞ|不思議/]];
 const observe=a=>a.tip||({m:'耳と鼻先に注目。何かを見つけたとき、最初に動くのはどこ？',b:'くちばしと足の形を描いてみよう。食べるとき、どこを使う？',r:'うろこの並び方や、体を休める場所を見よう。',a:'水の中と陸での姿勢や足の動きを比べよう。',f:'曲がるとき、どのひれを動かしているかな？',i:'体をいくつの部分に分けられる？ 移動のしかたを観察しよう。'})[a.cls]||'同じ科の生き物と、模様や形の違いを比べよう。';
-function extraDetails(a){
- const ps=[a.desc,a.fact,...solo[a.name].map(r=>r[1])].flatMap(x=>x.match(/[^。！？]+[。！？]?/g)||[]);
- const data=infoBooks[a.id],relative=A.filter(x=>x!==a&&x.g===a.g);
- return taxLink(a)+'<h3>'+a.en+'</h3>'+metricClips(a)+'<p>'+classes[a.cls]+' ／ '+groups[a.g][0]+' ／ '+a.sci.split(' ')[0]+' 属</p>'+mapOf(a)+(data?'<div class="tip">'+data[1]+' '+link(refs[data[0]],'San Diego Zoo')+'</div>':'')+(a.numTxt?'<p>'+a.numTxt+' '+link(a.numSrc,'数値の出典')+'</p>':'')+'<h3>読みものをテーマ別に見る</h3><p class="mini">元の解説から関連語で文章を自動抽出。空欄は追加調査が必要な項目です。</p>'+fields.map(([title,re])=>{const txt=ps.filter(s=>re.test(s)).slice(0,2).join('');return '<details><summary>'+title+(txt?'':'　−')+'</summary><p>'+esc(txt||'該当する記述が見つかりません。')+'</p></details>'}).join('')+'<h3>似た動物の見分け方</h3>'+(pairsHTML(a)||'同じグループの動物と形や食べものを比べよう。')+row(...relative.slice(0,4).map(x=>jumpA(x)))+'<p>'+link('https://www.gbif.org/species/search?q='+encodeURIComponent(a.sci),'GBIFで分類と記録を見る')+'　'+link('https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(a.sci),'論文検索')+'</p>'+jump('science');
+function detailTopics(a) {
+ const record=DETAIL_GUIDE.entries[a.id];
+ if(!record)return '';
+ const missing=[];
+ const panels=DETAIL_GUIDE.topics.map(([key,title])=>{
+  const facts=record[key];
+  if(!facts?.length){missing.push(title);return ''}
+  const items=facts.map(([text,sourceId])=>{
+   const [label,url]=DETAIL_GUIDE.sources[sourceId];
+   const body=esc(text).replace(/([0-9][0-9,.]*(?:〜[0-9][0-9,.]*)?\s*(?:cm|mm|kg|g|km|m|時間|週間|か月|年代|年|日|頭|個|匹|羽|対|本|種|％))/g,'<strong>$1</strong>');
+   const citation=label==='この図鑑の基本情報'
+    ? '<a class="ref" href="#'+encodeURIComponent(a.id)+'/about">'+esc(label)+' →</a>' : link(url,label);
+   return '<li>'+body+'<small class="detail-citation">'+citation+'</small></li>';
+  }).join('');
+  return '<details class="topic-panel" data-topic="'+key+'"'+(key==='body'?' open':'')+'><summary>'+esc(title)+'</summary><ul>'+items+'</ul></details>';
+ }).join('');
+ const gaps=missing.length?'<details class="topic-gaps"><summary>今回の資料で確認できなかった項目（'+missing.length+'）</summary><p>'+esc(missing.join('、'))+'</p><p class="mini">この動物に当てはまる事実や観察記録を確認できた項目から掲載しています。</p></details>':'';
+ return '<section class="topic-guide"><h3>'+esc(a.name)+'を詳しく知る</h3>'+panels+gaps+'</section>';
+}
+function extraDetails(a) {
+ const relative=A.filter(other=>other!==a&&other.g===a.g);
+ return detailTopics(a)+taxLink(a)+mapOf(a)+(a.numTxt?'<p>'+esc(a.numTxt)+' '+link(a.numSrc,'数値の出典')+'</p>':'')+
+  '<h3>似た動物の見分け方</h3>'+(pairsHTML(a)||'同じグループの動物と、姿や食べものを比べてみよう。')+
+  row(...relative.slice(0,4).map(other=>jumpA(other)))+'<p>'+link('https://www.gbif.org/species/search?q='+encodeURIComponent(a.sci),'GBIFで分類と記録を見る')+'　'+link('https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(a.sci),'論文を探す')+'</p>'+jump('science');
 }
 
 const notesX=a=>row(act('log',icon('eye')+'観察を記録',a.id,'pill'),act('later','次に見たい',keyFor(a),'pill',memo.later.includes(keyFor(a))),act('photo','写真を見る',a.id),voices[a.id]?act('audio','声を聞く',a.id):'')+'<div class="hintx"><b>観察のポイント</b>　'+observe(a)+'</div>';
@@ -107,7 +122,7 @@ function enterEntry(id,tab='about'){
  const others=indexData.filter(b=>b.family===a.family&&a!==b).slice(0,6);
  sheetOpen(esc(a.name),`<div class="extrahead sh${a.kind}">${art(a)}<div>${a.en||a.cls}<br><i>${esc(a.sci)}</i></div></div>
  ${row(act('exstar','♡ お気に入り',id,'pill',liked(a)),a.main?jumpA(by[a.main],'元の図鑑へ'):jump(a.kind))}
- ${a.kind==='all'?'<h3>分類と名前</h3><p>'+esc([a.cls,a.ord,a.family].filter(Boolean).join(' ／ '))+'</p><p class="mini">名前を調べるための索引です。個別の解説・挿絵は未収録です。</p>'+sourceOf(a)+taxLink(a)+notesX(a)+(others.length?'<h3>同じ科を探す</h3>'+row(...others.map(x=>jumpA(x))):''):`<div class="speechx"><h3>${esc(a.heading)}</h3><p><b>${esc(a.area)}</b></p><p>${esc(a.desc)}</p></div>${storyTools('sp/'+id)}${notesX(a)}${mapOf(a)}${pairsHTML(a)}${sourceOf(a)}<p class="mini">絵は特徴を表すイメージです。復元した姿や色には推定が含まれます。</p>${row(act('test','この図鑑のクイズ',a.kind),act('entry','次を読む →',sps[Math.floor(a.i/12)*12+(a.i+1)%12].id))}`}
+ ${a.kind==='all'?'<h3>分類と名前</h3><p>'+esc([a.cls,a.ord,a.family].filter(Boolean).join(' ／ '))+'</p><p class="mini">この項目の分類は、下記の目録に準拠しています。</p>'+sourceOf(a)+detailTopics(a)+taxLink(a)+notesX(a)+(others.length?'<h3>同じ科を探す</h3>'+row(...others.map(x=>jumpA(x))):''):`<div class="speechx"><h3>${esc(a.heading)}</h3><p><b>${esc(a.area)}</b></p><p>${esc(a.desc)}</p></div>${detailTopics(a)}${storyTools('sp/'+id)}${notesX(a)}${mapOf(a)}${pairsHTML(a)}${sourceOf(a)}<p class="mini">絵は特徴を表すイメージです。復元した姿や色には推定が含まれます。</p>${row(act('test','この図鑑のクイズ',a.kind),act('entry','次を読む →',sps[Math.floor(a.i/12)*12+(a.i+1)%12].id))}`}
  <div id="mediaX"></div>`);ruby(sheet.querySelector('.speechx'));
 }
 const oldInfo=info;info=k=>{oldInfo(k);if(k==='about'||k==='offline'){const box=sheet.querySelector('.sheet-content');box.insertAdjacentHTML('afterbegin','<h3>総合版の使い方</h3><p>4つの図鑑と総合索引をトップから選べます。スマホでは「マイ図鑑」の列を横に動かすと、鳴き声や研究にも進めます。</p><p>見た生き物を開き「観察を記録」を押すと、写真やメモが残せます。「マイ図鑑」でバックアップを保存できます。ファイル名や保存先、ブラウザが変わると、以前の記録を読み込めない場合があります。</p><h3>通信と資料について</h3><p>新着論文の確認は初期設定でオンです。アプリを開いている間に、7つの公開学名で Europe PMC を検索します。「発見と研究」の下部で停止できます。観察メモや保存写真は送信しません。</p><p>写真と鳴き声の出典は個別に表示しています。追加の図鑑イラストはAIで描いたイメージです。ふりがなは自動で補っています。地図の点は地域を把握するための目安です。</p>')}};
@@ -203,9 +218,9 @@ function restoreNow(raw){
  sheetOpen('バックアップを復元','<p>写真・観察 '+next.logs.length+'件、お気に入り '+(x.fav.length+next.star.length)+'件を復元します。今の記録を上書きします。</p>'+act('confirmrestore','置き換えて復元','','primary'));
  sheet.querySelector('[data-do="confirmrestore"]').onclick=()=>{let old=memo;memo=next;if(!commit()){memo=old;return toast('容量が足りませんでした')}save('fav',x.fav);save('seen',x.seen);for(let k in topics)save('best-'+k,Number(x.best?.[k])||0);location.reload()}
 }
-const oldNews=updates[0].items;
-updates[0].items=[['動物のイラスト','331種を写実的な図版に変更しました。動物の詳細画面で絵を押すと拡大できます。','zukan','絵を見る'],['特集図鑑','絶滅動物・古代生物・深海生物の36項目を追加しました。','lost','特集へ'],['研究と発見','12テーマの読みものと復習問題を追加しました。','science','読む'],['マイ図鑑','観察写真・メモ・しおり・称号・バックアップに対応しました。','mine','マイ図鑑へ'],['クイズ','写真・鳴き声・足跡・地図・検定などを追加しました。','quiz','クイズへ'],...oldNews];
-document.querySelector('.newsTitle').textContent='動物331種のイラストをリニューアル';
+const oldNews=updates[1].items;
+updates[1].items=[['動物のイラスト','331種を写実的な図版に変更しました。動物の詳細画面で絵を押すと拡大できます。','zukan','絵を見る'],['特集図鑑','絶滅動物・古代生物・深海生物の36項目を追加しました。','lost','特集へ'],['研究と発見','12テーマの読みものと復習問題を追加しました。','science','読む'],['マイ図鑑','観察写真・メモ・しおり・称号・バックアップに対応しました。','mine','マイ図鑑へ'],['クイズ','写真・鳴き声・足跡・地図・検定などを追加しました。','quiz','クイズへ'],...oldNews];
+document.querySelector('.newsTitle').textContent=today.summary;
 function showArticle(i){const [date,topic,title,txt,q,ans,no,src,id]=journal[i];const rel=/^\d+$/.test(id)?sps[+id]:by[id]||byName(id);
  sheetOpen('発見と研究',`<small>${date}　／　${topic}</small><div class="speechx"><h2>${title}</h2><p>${txt}</p></div>${storyTools('news/'+i)}${link(refs[src]||src,'研究・解説の出典')}${row(act('checkstory','この話のクイズ',i,'primary'),rel?jumpA(rel,'関連する図鑑へ'):'')}<div id="underq"></div>`);ruby(sheet.querySelector('.speechx'))}
 const paperQuery=['Panthera leo','Loxodonta africana','Ailuropoda melanoleuca','Panthera tigris','Architeuthis dux','Tyrannosaurus rex','Raphus cucullatus'];

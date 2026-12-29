@@ -86,7 +86,7 @@ let filter={...intro},page='zukan',results=[],max=40,readQ='',readLimit=24,readG
 const dialog=$('profile'),sheet=$('sheet');
 const tabs={zukan:['book','図鑑'],yomu:['read','読みもの'],kuraberu:['vs','くらべる'],quiz:['quiz','クイズ'],fav:['heart','お気に入り']};
 const catPic={m:'lion',b:'parrot',r:'turtle',a:'frog',f:'tropical-fish',i:'butterfly'};
-const updates=[{date:'2026.12.29',summary:'通常図鑑331種の図版を更新しました',items:[
+const updates=[{date:'2026.12.29',summary:'全動物の詳しい解説を更新しました',items:[['図鑑','体のつくり、食べもの、繁殖などの解説を項目別に見直し、根拠を読めるようにしました。絶滅・古代・深海の図鑑と総合索引でも読めます。','zukan','図鑑を見る']]},{date:'2026.12.29',summary:'通常図鑑331種の図版を更新しました',items:[
  ['読みもの','331種それぞれの読みものと、なかま別の解説33本を掲載しました。','yomu','読みものを見る'],
  ['クイズ','シルエット・豆知識・食べもの・くらべっこの4種類。組み合わせて10問にも挑戦できます。','quiz','クイズで遊ぶ'],
  ['図鑑','日本の90施設で飼育情報がある265種を、施設名や都道府県で探せます。','zukan','図鑑を見る']]}];

@@ -471,3 +471,12 @@ z-plate.animal>canvas{position:absolute;inset:0;object-fit:contain;width:100%;he
 }
 @media(max-width:400px){#hero #finder input{font-size:.79rem}}
 
+
+.topic-guide{margin:1rem 0 1.35rem}
+.topic-guide .topic-panel,.topic-guide .topic-gaps{padding:.65rem .8rem;margin:.45rem 0;border:1px solid #d5dfd8;border-radius:.7rem;background:#fff}
+.topic-guide summary{cursor:pointer;font-weight:700;line-height:1.55}
+.topic-guide summary:focus-visible{outline:2px solid #227252;outline-offset:3px}
+.topic-panel ul{padding-inline-start:1.3rem;margin:.5rem 0 .1rem}
+.topic-panel li{margin:.45rem 0 .7rem;line-height:1.65;overflow-wrap:anywhere}
+.detail-citation{display:block;font-size:.78rem;line-height:1.45;margin-top:.12rem}
+.topic-guide .topic-gaps{background:transparent}
